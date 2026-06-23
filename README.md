@@ -346,7 +346,7 @@ If no script currently exists, the manual procedure is:
 3. Fetch subsequent pages using `nextCursor`.
 4. Confirm no id appears twice across the accumulated pages, and that newly created products only ever appear at the top of a fresh load — never spliced into pages already fetched.
 
-## 9. Known Limitations (intentional scope decisions)
+## 8. Known Limitations (intentional scope decisions)
 
 1. **Cursor values aren't validated before hitting the database.** An invalid `cursorId`/`cursorCreatedAt` can currently cause a `500` from a failed Postgres type cast, instead of a clean `400`. The fix is to parse and validate both as a proper integer/date in the controller before the query runs.
 2. **No authentication/authorization** — all CRUD endpoints are open.
@@ -357,7 +357,7 @@ If no script currently exists, the manual procedure is:
 
 ---
 
-## 10. Design Decisions
+## 9. Design Decisions
 
 
 | Decision                              | Reason                                                                                                      |

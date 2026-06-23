@@ -16,13 +16,13 @@ app.use("/api",productsRouter);
 
 
 
-app.listen(PORT, () => {
+const server =app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);
 })
 
 const shutdown = async (signal) => { 
     console.log(`${signal} received. Shutting down gracefully...`);
-    app.close(async () => {
+    server.close(async () => {
         try {
             await pool.end();
             console.log("DB pool closed");

@@ -21,6 +21,8 @@ const getProducts = async (req, res) => {
             return res.status(400).json({ error: "Both cursorCreatedAt and cursorId must be provided together" });
         }
 
+        const fetchLimit = limit + 1;
+
         const query = `
                         SELECT *
                         FROM products
@@ -41,25 +43,26 @@ const getProducts = async (req, res) => {
             category,
             cursorCreatedAt,
             cursorId,
-            limit,
+            fetchLimit,
         ];
 
         const { rows } = await pool.query(query, values);
+        const hasMore = rows.length > limit;
+        const data = hasMore ? rows.slice(0, limit) : rows;
+
 
         let nextCursor = null;
-        let hasMore = false;
 
-        if (rows.length > 0) {
-            const last = rows[rows.length - 1];
+        if (data.length > 0) {
+            const last = data[data.length - 1];
             nextCursor = {
                 createdAt: last.created_at,
                 id: Number(last.id),
             };
-            hasMore = rows.length === limit;
         }
 
         return res.json({
-            data: rows,
+            data,
             nextCursor,
             hasMore,
         });

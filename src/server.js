@@ -14,7 +14,9 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use("/api",productsRouter);
 
-
+app.get("/", (req, res) => {
+    res.send("Welcome to the Product API , send requests to /api/products or /api/categories");
+});
 
 const server =app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);

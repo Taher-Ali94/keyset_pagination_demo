@@ -98,8 +98,6 @@ Returns products newest-first, with optional category filter and cursor paginati
 }
 ```
 
-> ⚠️ **Known bug, not a design choice:** the server currently fetches `limit + 1` rows internally to compute `hasMore`, but does not trim the extra row before responding. When `hasMore: true`, `data` may currently contain **`limit + 1` items**, not `limit`. Until this is fixed server-side, a defensive frontend should treat `data` as "up to `limit + 1` items" rather than assuming exactly `limit`.
-
 **Error responses**
 
 

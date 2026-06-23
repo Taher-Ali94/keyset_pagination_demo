@@ -348,16 +348,6 @@ If no script currently exists, the manual procedure is:
 3. Fetch subsequent pages using `nextCursor`.
 4. Confirm no id appears twice across the accumulated pages, and that newly created products only ever appear at the top of a fresh load — never spliced into pages already fetched.
 
----
-
-## 8. Known Bugs (not design choices — should be fixed)
-
-1. **`hasMore` over-fetch is untrimmed.** The server fetches `limit + 1` rows to compute `hasMore` correctly, but never slices the extra row off before responding — so `data` can be `limit + 1` items long. Fix: `const hasMore = rows.length > limit; const data = hasMore ? rows.slice(0, limit) : rows;`
-2. **Shutdown closes the wrong object.**`app.close(...)` is called on the Express app instance, which has no `close` method — it should be called on the HTTP server object returned by `app.listen()`, e.g.:
-   ```js
-   const server = app.listen(PORT, ...);// later: server.close(...)
-   ```
-
 ## 9. Known Limitations (intentional scope decisions)
 
 1. **Cursor values aren't validated before hitting the database.** An invalid `cursorId`/`cursorCreatedAt` can currently cause a `500` from a failed Postgres type cast, instead of a clean `400`. The fix is to parse and validate both as a proper integer/date in the controller before the query runs.
